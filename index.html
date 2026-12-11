@@ -5,18 +5,24 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Việc của Mai</title>
 <meta name="apple-mobile-web-app-title" content="Việc của Mai">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="application-name" content="Việc của Mai">
 <meta name="theme-color" content="#a9c97e">
 <meta name="robots" content="noindex,nofollow">
-<link rel="apple-touch-icon" href="icon-180.png">
-<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
-<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=2">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=2">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=2">
+<link rel="manifest" href="manifest.webmanifest?v=2">
 <script>
-  // Trang cổng: chỉ để điện thoại có icon mèo trên màn hình chính.
-  // Mở từ icon (địa chỉ có ?mo=1) thì chuyển thẳng vào app trên Google.
+  // Trang cổng: để điện thoại có icon mèo trên màn hình chính.
+  // Mở trong Safari/Chrome bình thường: chỉ hiện trang (để "Thêm vào MH chính" lấy đúng icon).
+  // Mở từ icon ngoài màn hình chính: chuyển thẳng vào app trên Google.
   var APP = 'https://script.google.com/a/macros/vtvadd.vn/s/AKfycbz2oy-cG_9Htu1Ti48cjzfwmjpYdls8KzHpKTiI81zZy3NaAZagxX3kkqq2FEGX2nZN/exec';
-  if (location.search.indexOf('mo=1') >= 0) location.replace(APP);
-  else history.replaceState(null, '', '?mo=1'); // để "Thêm vào màn hình chính" lưu đúng địa chỉ mở thẳng app
+  var tuIcon = window.navigator.standalone === true ||
+    (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches);
+  if (tuIcon) location.replace(APP);
 </script>
 <style>
   body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:#eef5e4;color:#2f3b25;font:16px/1.5 "Segoe UI",system-ui,sans-serif;text-align:center;padding:24px;box-sizing:border-box}
@@ -32,7 +38,7 @@
   <h1>Việc của Mai</h1>
   <a class="btn" id="go" href="#">Mở app</a>
   <div><ol>
-    <li>iPhone (Safari): bấm nút Chia sẻ › <b>Thêm vào MH chính</b>.</li>
+    <li>iPhone (Safari): ngay tại trang này bấm nút Chia sẻ › <b>Thêm vào MH chính</b>.</li>
     <li>Android (Chrome): menu ⋮ › <b>Thêm vào màn hình chính</b>.</li>
     <li>Từ đó bấm icon con mèo là vào thẳng app.</li>
   </ol></div>
