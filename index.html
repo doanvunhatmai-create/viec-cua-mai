@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Việc của Mai</title>
+<meta name="apple-mobile-web-app-title" content="Việc của Mai">
+<meta name="application-name" content="Việc của Mai">
+<meta name="theme-color" content="#a9c97e">
+<meta name="robots" content="noindex,nofollow">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="manifest" href="manifest.webmanifest">
+<script>
+  // Trang cổng: chỉ để điện thoại có icon mèo trên màn hình chính.
+  // Mở từ icon (địa chỉ có ?mo=1) thì chuyển thẳng vào app trên Google.
+  var APP = 'https://script.google.com/a/macros/vtvadd.vn/s/AKfycbz2oy-cG_9Htu1Ti48cjzfwmjpYdls8KzHpKTiI81zZy3NaAZagxX3kkqq2FEGX2nZN/exec';
+  if (location.search.indexOf('mo=1') >= 0) location.replace(APP);
+  else history.replaceState(null, '', '?mo=1'); // để "Thêm vào màn hình chính" lưu đúng địa chỉ mở thẳng app
+</script>
+<style>
+  body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:#eef5e4;color:#2f3b25;font:16px/1.5 "Segoe UI",system-ui,sans-serif;text-align:center;padding:24px;box-sizing:border-box}
+  img{width:132px;height:132px;border-radius:30px;box-shadow:0 6px 0 #d8e6c6}
+  h1{margin:18px 0 6px;font-size:26px}
+  a.btn{display:inline-block;margin:14px 0 20px;padding:12px 28px;border-radius:30px;background:#5f7f3a;color:#eef5e4;font-weight:700;text-decoration:none}
+  ol{text-align:left;display:inline-block;margin:0;padding-left:20px;color:#66745a;font-size:14px}
+</style>
+</head>
+<body>
+<main>
+  <img src="icon-512.png" alt="">
+  <h1>Việc của Mai</h1>
+  <a class="btn" id="go" href="#">Mở app</a>
+  <div><ol>
+    <li>iPhone (Safari): bấm nút Chia sẻ › <b>Thêm vào MH chính</b>.</li>
+    <li>Android (Chrome): menu ⋮ › <b>Thêm vào màn hình chính</b>.</li>
+    <li>Từ đó bấm icon con mèo là vào thẳng app.</li>
+  </ol></div>
+</main>
+<script>document.getElementById('go').href = APP;</script>
+</body>
+</html>
